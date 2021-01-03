@@ -1,0 +1,1 @@
+This page documents the binary format of the compiled shaders that are output by the `vslc` tool.
