@@ -1,2 +1,37 @@
 This page describes the various values and extra information associated with the generated shader reflection.
 
+### Shader Base Types
+
+Reflection uses a set of base types that can describe both numeric and opaque handle types. Any time a "base type" or "component type" is referenced in the reflection, it will take one of the following **1-byte** integer values:
+
+|Value|Type|Notes|
+|:---:|:--:|:----|
+|0|Void|Special type that *will not appear in the reflection*|
+|1|Bool|A 32-bit boolean type|
+|2|Signed|Signed integer type|
+|3|Unsigned|Unsigned integer type|
+|4|Float|Floating point type|
+|5|Sampler|A sampler type (combined image-sampler in Vulkan terms)|
+|6|Image|A read/write image|
+|7|Uniform|The uniform type, which *will not appear in the reflection*|
+|8|ROBuffer|A read-only structured buffer|
+|9|RWBuffer|A read-write structured buffer|
+|10|ROTexels|A read-only texel buffer|
+|11|RWTexels|A read-write texel buffer|
+|12|Input|A subpass input attachment, *will not appear in the reflection*|
+|13|Struct|A struct type, *will not appear in the reflection*|
+
+### Image Dimensions
+
+Texel-like objects will have dimensions associated with them. They take the following *1-byte* values:
+
+|Value|Type|Notes|
+|:---:|:--:|:----|
+|0|Error|Internal value that *will not appear in reflection*|
+|1|1D|1-dimensional|
+|2|2D|2-dimensional|
+|3|3D|3-dimensional|
+|4|1D Array|Array of 1-dimensional objects|
+|5|2D Array|Array of 2-dimensional objects|
+|6|Cube|A cube-map|
+|7|Buffer|Special dimension for `ROTexels` and `RWTexels`|
