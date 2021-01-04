@@ -35,3 +35,21 @@ Texel-like objects will have dimensions associated with them. They take the foll
 |5|2D Array|Array of 2-dimensional objects|
 |6|Cube|A cube-map|
 |7|Buffer|Special dimension for `ROTexels` and `RWTexels`|
+
+### Numeric Types
+
+Numeric types are associated with a base type (Signed, Unsigned, or Float), a size, and two dimension values. 
+
+The base types are described above.
+
+The size is the component size of the numeric type. Right now, this will always be `4` as numerics of different sizes are not yet supported.
+
+The first dimension value gives the vector size (or matrix rows), and the second dimension gives the matrix columns, or zero. Examples:
+
+|Type|Base Type|Dim[0]|Dim[1]|
+|:--:|:-------:|:----:|:----:|
+|`float`|Float|1|1|
+|`ivec2`|Signed|2|1|
+|`float2x4`|Float|4|2|
+|`float4x2`|Float|2|4|
+|`float4x4`|Float|4|4|
