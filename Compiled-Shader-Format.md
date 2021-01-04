@@ -14,6 +14,6 @@ The header is fixed-size, and contains the information required to parse and und
 |3|`u8`|Version|The file format version, currently always `1`|
 |4|`u8`|Shader Type|The pipeline type of the shader, currently always `1` for graphics|
 |5|`u16[5]`|Bytecode Sizes|The number of 4-byte instructions in each stage, zero denotes that the stage was not present in the shader|
-|25|`u16[5]`|Binding Table Sizes|The size of the binding tables for the binding types, in the order: samplers, images, buffers, rotexels, rwtexels.|
+|15|`u16[5]`|Binding Table Sizes|The size of the binding tables for the binding types, in the order: samplers, images, buffers, rotexels, rwtexels.|
 
-Total header size: **45 bytes**
+Total header size: **25 bytes**
