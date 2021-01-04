@@ -65,3 +65,40 @@ The next section describes the binding variables present in the shader. Each bin
 |7|`u8`|Texel Components|The number of components in each texel, will be one of `1`, `2`, or `4`|
 
 A description of the image dimension values and texel types can be found in [[Reflection Info]].
+
+### Uniform Data
+
+Each shader can have exactly 0 or 1 uniform value, which is read-only structured data pulled from a buffer and made accessible in high-speed memory for the shader invocation. This section contains information on the shader uniform, if present, in the following format:
+
+|Offset|Type|Value|Description|
+|:----:|:--:|:---:|:----------|
+|0|`u32`|Uniform Size|The size of the uniform type, in bytes, or zero if there is no uniform|
+|4|`u16`|Stage Mask|The mask of shader stages that access the uniform data|
+|6|`u32`|Member Count|The number of named members in the struct type used in the uniform|
+|10|`*`|Member Info|A tightly packed array of member descriptions **if** there is a uniform, otherwise this section is empty|
+
+If there are member descriptions present, they take the following format:
+
+|Offset|Type|Value|Description|
+|:----:|:--:|:---:|:----------|
+|0|`u32`|Offset|The offset of the member, in bytes, into the uniform type|
+|4|`u32`|Name Length|The number of characters (bytes) in the member name|
+|8|`u8[*]`|Name|The characters in the member name, of length `Name Length`|
+
+### Subpass Inputs
+
+The final reflection section describes the subpass input attachments used by the shader. It starts with a `u32` giving the number of subpass inputs (not to exceed 4). If there are subpass inputs, this count is immediately followed by a tightly packed array of input descriptions, which take the format:
+
+|Offset|Type|Value|Description|
+|:----:|:--:|:---:|:----------|
+|0|`u8`|Component Type|The base type of the texel components|
+|1|`u8`|Component Count|The number of components in each texel, one of `1`, `2`, or `4`|
+|2|`u8[2]`|Padding|Unused but reserved padding space|
+
+The subpass inputs do not provide an attachment index, since all subpass inputs must be specified in order, and are contiguous starting from `0`.
+
+## Bytecode
+
+The final section is a raw dump of SPIR-V bytecode from each stage that is present in the shader. The length of each bytecode dump is given by the associated section in the header.
+
+Note that the actual bytecode length in bytes will be `4 * length`, since the header lengths are given as a count of instructions, and all SPIR-V instructions are 4 bytes in length.
