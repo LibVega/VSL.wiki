@@ -53,3 +53,24 @@ The first dimension value gives the vector size (or matrix rows), and the second
 |`float2x4`|Float|4|2|
 |`float4x2`|Float|2|4|
 |`float4x4`|Float|4|4|
+
+### Image Texels
+
+Some texel-like objects have texel type information associated with them. These texel types are modified numeric types.
+
+**`Sampler`, `ROTexels`, and `Input`**
+
+These only have a texel type associated with them, as they always return 4-component texels. The types can be Signed, Unsigned, or Float.
+
+**`Image` and `RWTexels`**
+
+These have texel base types, as above, but also provide the size of the texel and the number of components. These can be used to find the format type that the binding was specified with, out of the following table:
+
+|Format|Base Type|Type Size|Component Count|
+|:----:|:-------:|:-------:|:-------------:|
+|`float4`|Float|4|4|
+|`float2`|Float|4|2|
+|`float`|Float|4|1|
+|`float4`|Float|4|4|
+|`float2`|Float|4|2|
+|`float`|Float|4|1|
