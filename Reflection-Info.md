@@ -71,6 +71,12 @@ These have texel base types, as above, but also provide the size of the texel an
 |`float4`|Float|4|4|
 |`float2`|Float|4|2|
 |`float`|Float|4|1|
-|`float4`|Float|4|4|
-|`float2`|Float|4|2|
-|`float`|Float|4|1|
+|`int4`|Signed|4|4|
+|`int2`|Signed|4|2|
+|`int`|Signed|4|1|
+|`uint4`|Unsigned|4|4|
+|`uint2`|Unsigned|4|2|
+|`uint`|Unsigned|4|1|
+|`unorm4`|Float|1|4|
+|`unorm2`|Float|1|2|
+|`unorm`|Float|1|1|
