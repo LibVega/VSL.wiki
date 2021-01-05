@@ -1,0 +1,1 @@
+This page documents the bind-once design used by Vega, and therefore by the SPIR-V generated from VSL shaders.
