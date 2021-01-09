@@ -82,8 +82,11 @@ If there are member descriptions present, they take the following format:
 |Offset|Type|Value|Description|
 |:----:|:--:|:---:|:----------|
 |0|`u32`|Offset|The offset of the member, in bytes, into the uniform type|
-|4|`u32`|Name Length|The number of characters (bytes) in the member name|
-|8|`u8[*]`|Name|The characters in the member name, of length `Name Length`|
+|4|`u8`|Base Type|The base type of the member, will always be a numeric type|
+|5|`u8[2]`|Dimensions|The dimensions of the numeric type|
+|7|`u8`|Array Size|The size of the member array|
+|8|`u32`|Name Length|The number of characters (bytes) in the member name|
+|12|`u8[*]`|Name|The characters in the member name, of length `Name Length`|
 
 ### Subpass Inputs
 
