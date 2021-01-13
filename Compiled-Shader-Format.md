@@ -88,6 +88,8 @@ If there are member descriptions present, they take the following format:
 |8|`u32`|Name Length|The number of characters (bytes) in the member name|
 |12|`u8[*]`|Name|The characters in the member name, of length `Name Length`|
 
+**Note:** If the shader does not utilize uniforms, then the only field of this section will be the first `u32` "Uniform Size", which will be zero.
+
 ### Subpass Inputs
 
 The final reflection section describes the subpass input attachments used by the shader. It starts with a `u32` giving the number of subpass inputs (not to exceed 4). If there are subpass inputs, this count is immediately followed by a tightly packed array of input descriptions, which take the format:
