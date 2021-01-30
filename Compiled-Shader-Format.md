@@ -59,12 +59,12 @@ The next section describes the binding variables present in the shader. Each bin
 |0|`u8`|Slot|The binding slot of the binding (in [0, 32))|
 |1|`u8`|Base Type|The base type of the binding, as described in [[Reflection Info]]|
 |2|`u16`|Stage Mask|The mask of stages in which this binding is accessed|
-|4|`u8`|Dimensions|The dimensions of the texel type|
+|4|`u8`|Texel Rank|The rank of the texel type|
 |5|`u8`|Texel Type|The base type of the texel format|
 |6|`u8`|Texel Size|The size of each texel component, in bytes|
 |7|`u8`|Texel Components|The number of components in each texel, will be one of `1`, `2`, or `4`|
 
-A description of the image dimension values and texel types can be found in [[Reflection Info]].
+A description of the image rank values and texel types can be found in [[Reflection Info]].
 
 ### Uniform Data
 
@@ -72,23 +72,23 @@ Each shader can have exactly 0 or 1 uniform value, which is read-only structured
 
 |Offset|Type|Value|Description|
 |:----:|:--:|:---:|:----------|
-|0|`u32`|Uniform Size|The size of the uniform type, in bytes, or zero if there is no uniform|
-|4|`u16`|Stage Mask|The mask of shader stages that access the uniform data|
-|6|`u32`|Member Count|The number of named members in the struct type used in the uniform|
-|10|`*`|Member Info|A tightly packed array of member descriptions **if** there is a uniform, otherwise this section is empty|
+|0|`u16`|Uniform Size|The size of the uniform type, in bytes, or zero if there is no uniform|
+|2|`u16`|Stage Mask|The mask of shader stages that access the uniform data|
+|4|`u32`|Member Count|The number of named members in the struct type used in the uniform|
+|8|`*`|Member Info|A tightly packed array of member descriptions|
 
 If there are member descriptions present, they take the following format:
 
 |Offset|Type|Value|Description|
 |:----:|:--:|:---:|:----------|
-|0|`u32`|Offset|The offset of the member, in bytes, into the uniform type|
-|4|`u8`|Base Type|The base type of the member, will always be a numeric type|
-|5|`u8[2]`|Dimensions|The dimensions of the numeric type|
-|7|`u8`|Array Size|The size of the member array|
-|8|`u32`|Name Length|The number of characters (bytes) in the member name|
-|12|`u8[*]`|Name|The characters in the member name, of length `Name Length`|
+|0|`u8`|Name Length|The length of the member name, in bytes (characters)|
+|1|`u8[*]`|Name|The name of the member, of length "Name Length"|
+|L|`u16`|Offset|The offset of the member, in bytes, into the uniform type|
+|L+2|`u8`|Base Type|The base type of the member|
+|L+3|`u8[2]`|Dimensions|The dimensions of the numeric type|
+|L+5|`u8`|Array Size|The size of the member array, or 1 if the member is not an array|
 
-**Note:** If the shader does not utilize uniforms, then the only field of this section will be the first `u32` "Uniform Size", which will be zero.
+**Note:** If the shader does not utilize uniforms, then the only field of this section will be the first `u16` "Uniform Size", which will be zero.
 
 ### Subpass Inputs
 
@@ -96,8 +96,8 @@ The final reflection section describes the subpass input attachments used by the
 
 |Offset|Type|Value|Description|
 |:----:|:--:|:---:|:----------|
-|0|`u8`|Component Type|The base type of the texel components|
-|1|`u8`|Component Count|The number of components in each texel, one of `1`, `2`, or `4`|
+|0|`u8`|Texel Type|The base type of the texel components|
+|1|`u8`|Texel Comp. Count|The number of components in each texel - always one of `1`, `2`, or `4`|
 |2|`u8[2]`|Padding|Unused but reserved padding space|
 
 The subpass inputs do not provide an attachment index, since all subpass inputs must be specified in order, and are contiguous starting from `0`.
